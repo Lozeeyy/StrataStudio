@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strata Studio</title>
+  <link rel="icon" type="image/svg+xml" href="strata-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-splash" class="app-splash" role="status" aria-live="polite" aria-label="Loading Strata Studio">
+    <div class="splash-ambient"></div>
+    <div class="splash-core">
+      <div class="splash-emblem">
+        <div class="splash-ring splash-ring-outer"></div>
+        <div class="splash-ring splash-ring-inner"></div>
+        <div class="splash-glow"></div>
+        <img src="strata-logo.svg" alt="Strata Studio" class="splash-logo" />
+      </div>
+      <div class="splash-title">Strata Studio</div>
+      <div id="splash-status" class="splash-status">Initializing workspace…</div>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark brand-mark-svg">
+            <img src="strata-logo.svg" alt="Strata Studio" class="brand-logo-img" />
+          </div>
+          <div>
+            <div class="brand-name">Strata Studio</div>
+            <div class="brand-sub">Local AI Agent Studio</div>
+          </div>
+        </div>
+        <button id="btn-new-chat" class="btn btn-primary btn-sm" title="Start a new chat">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New
+        </button>
+      </div>
+
+      <!-- Aesthetic Studio Navigation Rail inside Sidebar -->
+      <nav class="sidebar-nav" aria-label="Studio Navigation">
+        <button id="btn-open-explore" class="nav-tile" type="button" title="Explore &amp; download open models with hardware fit notifications">Explore</button>
+        <button id="btn-topbar-presets" class="nav-tile" type="button" title="Unified Presets &amp; Hardware Studio">Presets</button>
+        <button id="btn-open-mcp" class="nav-tile" type="button" title="MCP tools, skills &amp; rules">Tools ON</button>
+        <button id="btn-open-settings" class="nav-tile" type="button" title="Studio Settings, Local Models &amp; Eject">Settings</button>
+        <button id="btn-open-logs" class="nav-tile" type="button" title="Engine Logs">Logs</button>
+        <button id="btn-toggle-loops" class="nav-tile" type="button" title="Keep thinking loops expanded (Open) or collapsed (Tidy)">Loops: Open</button>
+      </nav>
+
+      <!-- Projects -->
+      <section class="sidebar-section">
+        <div class="section-head">
+          <span class="section-label">PROJECTS</span>
+          <button id="btn-new-project" class="link-btn">+ Add Folder</button>
+        </div>
+        <div id="projects-list" class="list-scroll projects-list"></div>
+        <div id="project-files-panel" class="project-files hidden">
+          <div class="section-head">
+            <span id="project-files-title" class="section-label">FILES</span>
+            <div class="row-gap-xs">
+              <button id="btn-refresh-files" class="icon-btn-sm" title="Refresh files">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+              <button id="btn-open-folder" class="icon-btn-sm" title="Open folder in Explorer">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="project-files-list" class="files-scroll"></div>
+        </div>
+      </section>
+
+      <!-- Chats -->
+      <section class="sidebar-section chats-section">
+        <div class="section-head">
+          <span class="section-label" id="chats-section-label">CONVERSATIONS</span>
+          <div class="section-actions">
+            <button id="btn-new-project-chat" class="link-btn hidden" title="Create a new conversation saved inside this project folder (.strata/chats)">+ Project</button>
+            <button id="btn-new-scratch-chat" class="link-btn" title="Start a separate conversation saved in ~/StrataWorkspace/.strata/chats">+ Scratch</button>
+            <button id="btn-clear-project-filter" class="link-btn hidden">Show All</button>
+          </div>
+        </div>
+        <input id="chat-search" class="text-input input-sm" type="search" placeholder="Search conversations..." />
+        <div id="chats-list" class="list-scroll chats-list"></div>
+      </section>
+
+      <!-- Compact Engine & Hardware Card -->
+      <section class="card hardware-card">
+        <div class="engine-row">
+          <div class="status-pill">
+            <span id="engine-dot" class="dot dot-starting"></span>
+            <span id="engine-state-text">Starting...</span>
+          </div>
+          <div class="row-gap-xs">
+            <button id="btn-engine-restart" class="icon-btn-sm" title="Restart Engine">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button id="btn-engine-stop" class="icon-btn-sm" title="Stop Engine">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="meter-group">
+          <div class="meter-head">
+            <span id="gpu-name-label">GPU VRAM</span>
+            <span id="vram-text" class="tabular">—</span>
+          </div>
+          <div class="meter-track"><div id="vram-bar" class="meter-fill meter-vram" style="width:0%"></div></div>
+        </div>
+
+        <div class="meter-group">
+          <div class="meter-head">
+            <span>System RAM</span>
+            <span id="ram-text" class="tabular">—</span>
+          </div>
+          <div class="meter-track"><div id="ram-bar" class="meter-fill meter-ram" style="width:0%"></div></div>
+        </div>
+        <div id="ram-pressure-bar" class="ram-pressure-bar hidden">
+          <span id="ram-pressure-text">Low RAM</span>
+          <button id="btn-clean-browsers" class="link-btn" type="button" title="Clean up leaked headless test browsers">Clean</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Minimal 48px Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-toggle-sidebar" class="icon-btn" title="Toggle sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div id="topbar-chat-title" class="topbar-title">New Conversation</div>
+          <span id="topbar-chat-scope" class="pill-subtle chat-scope-pill" title="Conversation saved in ~/StrataWorkspace/.strata/chats">🗂 Scratch</span>
+          <span id="active-model-badge" class="pill-subtle">Loading...</span>
+          <span id="active-hw-badge" class="pill-subtle tabular">—</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="ctx-group" id="ctx-group" title="Current context usage & auto-compaction">
+            <div class="ctx-mini-track">
+              <div id="ctx-bar" class="ctx-mini-fill" style="width:0%"></div>
+              <div id="ctx-threshold-mark" class="ctx-threshold-mark" style="left:72%"></div>
+            </div>
+            <span id="ctx-pill" class="ctx-pill tabular">0 / 64K · 0%</span>
+            <button id="btn-compact-now" class="btn btn-ghost btn-xs" title="Compact context now">Compact</button>
+          </div>
+          <div class="topbar-segmented" role="group" aria-label="Right Sidebar Views">
+            <button id="btn-toggle-preview" class="seg-btn" type="button" title="Toggle Live Browser &amp; Artifact Preview sidebar">Preview</button>
+            <button id="btn-toggle-files" class="seg-btn" type="button" title="Toggle Edited &amp; Created Files sidebar">
+              <span id="files-btn-label">Files</span>
+            </button>
+            <button id="btn-toggle-activity" class="seg-btn" type="button" title="Toggle Background Tasks &amp; Activity sidebar">
+              <span id="activity-btn-indicator" class="activity-btn-dot"></span>
+              <span id="activity-btn-label">Tasks</span>
+            </button>
+          </div>
+          <button id="btn-topbar-settings" class="icon-btn" type="button" title="Settings &amp; Model Manager">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="engine-banner" class="engine-banner hidden"></div>
+      <div id="compact-progress-banner" class="compact-banner hidden">
+        <div class="compact-banner-row">
+          <div class="compact-banner-left">
+            <span id="compact-banner-icon" class="compact-banner-icon"></span>
+            <span id="compact-banner-title" class="compact-banner-title">Compacting context...</span>
+            <span id="compact-banner-detail" class="compact-banner-detail"></span>
+          </div>
+          <div class="compact-banner-right tabular">
+            <span id="compact-banner-elapsed">0.0s</span>
+            <span id="compact-banner-pct" class="compact-banner-pct">0%</span>
+          </div>
+        </div>
+        <div class="compact-progress-track">
+          <div id="compact-progress-fill" class="compact-progress-fill" style="width:0%"></div>
+        </div>
+        <div id="compact-banner-preview" class="compact-banner-preview hidden"></div>
+      </div>
+
+      <!-- Messages Viewport -->
+      <div class="viewport-wrap">
+        <div id="messages-viewport" class="messages-viewport">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-hero">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h1>Strata Studio</h1>
+            <div class="empty-meta-pill" id="empty-model-pill">Local AI Engine · Ready</div>
+          <p id="empty-preset-desc">Local autonomous agent with tools, live preview, and universal GGUF support.</p>
+          <div class="starter-grid">
+            <button class="starter-card chip" data-prompt="List the files in my workspace folder and summarize what's there.">
+              <div class="starter-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="starter-title">Inspect Workspace</div>
+              <div class="starter-sub">Scan project files &amp; summarize structure</div>
+            </button>
+            <button class="starter-card chip" data-prompt="Write a clean Python file organizer script and save it into my workspace folder.">
+              <div class="starter-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="starter-title">Create &amp; Save Script</div>
+              <div class="starter-sub">Write code directly into your workspace</div>
+            </button>
+            <button class="starter-card chip" data-prompt="Fetch https://example.com and summarize its contents cleanly.">
+              <div class="starter-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="starter-title">Web Fetch &amp; Read</div>
+              <div class="starter-sub">Pull docs or pages into conversation</div>
+            </button>
+          </div>
+        </div>
+          <div id="messages-list" class="messages-list"></div>
+        </div>
+        <button id="btn-scroll-bottom" class="scroll-bottom-btn hidden" type="button" title="Jump to latest">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          <span>Jump to latest</span>
+        </button>
+      </div>
+
+      <!-- LM Studio + Antigravity Floating Composer -->
+      <footer class="composer-wrap">
+        <div id="slash-menu" class="slash-menu hidden"></div>
+        <div id="composer-box" class="composer-card">
+          <div id="attachments-bar" class="attachments-bar hidden"></div>
+          <textarea id="prompt-input" rows="1" placeholder="Ask anything, or assign a multi-step task... (Enter to send, Shift+Enter for new line)"></textarea>
+          <div class="composer-toolbar">
+            <div class="composer-tools-left">
+              <button id="btn-attach" class="icon-btn" title="Attach file or image">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <select id="sidebar-preset-select" class="composer-select" aria-label="Selected Model" title="Selected model — click to switch"></select>
+              <div class="effort-group" role="group" aria-label="Thinking Effort">
+                <button class="effort-pill" data-effort="off">Off</button>
+                <button class="effort-pill" data-effort="low">Low</button>
+                <button class="effort-pill" data-effort="high">High</button>
+                <button class="effort-pill" data-effort="xhigh">XHigh</button>
+              </div>
+            </div>
+            <div class="composer-tools-right">
+              <span id="sampler-summary-pill" class="composer-meta tabular">T 0.7</span>
+              <button id="btn-send" class="send-circle" title="Send message">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              </button>
+              <button id="btn-stop-gen" class="stop-circle hidden" title="Stop generation">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Collapsible Right Preview, Files & Background Tasks Sidebar -->
+    <aside id="activity-sidebar" class="activity-sidebar collapsed">
+      <div class="activity-header">
+        <div class="activity-tabs" role="tablist">
+          <button id="btn-tab-preview" class="activity-tab" type="button" role="tab">
+            <span>Preview</span>
+          </button>
+          <button id="btn-tab-files" class="activity-tab" type="button" role="tab">
+            <span>Files</span>
+            <span id="activity-files-tab-count" class="tab-count tabular">0</span>
+          </button>
+          <button id="btn-tab-tasks" class="activity-tab active" type="button" role="tab">
+            <span>Tasks</span>
+            <span id="activity-count-badge" class="pill-subtle tabular">Idle</span>
+          </button>
+        </div>
+        <div class="row-gap-xs">
+          <button id="btn-files-refresh" class="link-btn hidden" title="Refresh workspace files">Refresh</button>
+          <button id="btn-activity-clear" class="link-btn" title="Clear finished tasks">Clear</button>
+          <button id="btn-activity-wide" class="icon-btn-sm" type="button" title="Toggle wide preview">⤢</button>
+          <button id="btn-close-activity" class="icon-btn-sm" title="Hide sidebar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="activity-preview-pane" class="activity-pane hidden">
+        <div class="preview-browser-bar">
+          <button id="btn-preview-reload" class="icon-btn-sm" type="button" title="Reload preview">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <input id="preview-url-input" class="preview-url-input" type="text" placeholder="Preview file or enter http://localhost:3000..." autocomplete="off" />
+          <button id="btn-preview-go" class="btn btn-secondary btn-xs" type="button">Go</button>
+          <button id="btn-preview-external" class="btn btn-ghost btn-xs" type="button" title="Open externally">↗</button>
+        </div>
+
+        <div id="preview-targets-strip" class="preview-targets-strip hidden"></div>
+
+        <div id="preview-file-toolbar" class="preview-file-toolbar hidden">
+          <div class="file-preview-title-wrap">
+            <div id="file-preview-name" class="file-preview-name"></div>
+            <div id="file-preview-meta" class="list-item-sub tabular"></div>
+          </div>
+          <div class="file-preview-actions">
+            <button id="btn-preview-mode" class="btn btn-secondary btn-xs hidden" type="button">Source</button>
+            <button id="btn-preview-attach" class="btn btn-ghost btn-xs hidden" type="button" title="Attach file to chat">Attach</button>
+            <button id="btn-preview-copy" class="btn btn-ghost btn-xs hidden" type="button" title="Copy contents">Copy</button>
+            <button id="btn-preview-open" class="btn btn-ghost btn-xs hidden" type="button" title="Open in default editor">Open</button>
+            <button id="btn-preview-reveal" class="btn btn-ghost btn-xs hidden" type="button" title="Reveal in Explorer">Explorer</button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <iframe id="live-preview-frame" class="preview-iframe hidden" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+          <div id="preview-image-wrap" class="preview-image-wrap hidden">
+            <img id="preview-image-el" alt="Preview" />
+          </div>
+          <div id="preview-markdown-body" class="preview-markdown-body turn-prose hidden"></div>
+          <pre id="file-preview-code" class="file-preview-code hidden"></pre>
+          <div id="preview-empty-state" class="preview-empty-state">
+            <div class="preview-empty-title">Live App &amp; Document Preview</div>
+            <div class="list-item-sub">Created HTML apps, localhost dev servers, images, Markdown, and code appear live here — or click any file in the left sidebar or <strong>Files</strong> tab.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="activity-tasks-pane" class="activity-pane">
+        <div class="activity-body">
+          <section class="activity-section">
+            <div class="section-head">
+              <span class="section-label">ACTIVE AGENT</span>
+              <button id="btn-activity-stop-agent" class="btn btn-danger btn-xs hidden">Stop</button>
+            </div>
+            <div id="activity-agent-card" class="card activity-agent-card">
+              <div class="list-item-sub">Agent idle — ready for tasks.</div>
+            </div>
+          </section>
+
+          <section class="activity-section activity-tasks-section">
+            <div class="section-head">
+              <span class="section-label">SHELL &amp; TOOL TASKS</span>
+              <span id="activity-tasks-summary" class="list-item-sub tabular">0</span>
+            </div>
+            <div id="activity-tasks-list" class="activity-list">
+              <div class="list-item-sub" style="padding:4px 2px">No tasks run yet in this session.</div>
+            </div>
+          </section>
+        </div>
+        <div class="quick-shell-bar">
+          <input id="quick-shell-input" class="text-input input-sm" type="text" placeholder="Run shell command (git status, pytest, dotnet build)..." />
+          <button id="btn-quick-shell-run" class="btn btn-primary btn-xs" type="button">Run</button>
+        </div>
+      </div>
+
+      <div id="activity-files-pane" class="activity-pane hidden">
+        <div class="files-pane-lists">
+          <section class="activity-section">
+            <div class="section-head">
+              <span class="section-label">EDITED &amp; CREATED</span>
+              <span id="activity-files-count" class="list-item-sub tabular">0</span>
+            </div>
+            <div id="activity-files-list" class="activity-files-list">
+              <div class="list-item-sub" style="padding:4px 2px">No files created or edited in this chat yet.</div>
+            </div>
+          </section>
+
+          <section class="activity-section">
+            <div class="section-head">
+              <span class="section-label">WORKSPACE FILES</span>
+              <div class="row-gap-xs">
+                <span id="files-workspace-count" class="list-item-sub tabular">0</span>
+                <button id="btn-open-workspace-folder" class="link-btn" type="button" title="Open workspace folder in Explorer">Explorer</button>
+              </div>
+            </div>
+            <div id="files-workspace-root" class="files-root-path"></div>
+            <input id="files-filter-input" class="text-input input-sm" type="text" placeholder="Filter workspace files..." />
+            <div id="files-workspace-list" class="activity-files-list files-workspace-list">
+              <div class="list-item-sub" style="padding:4px 2px">No workspace files found.</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Unified Presets Studio Modal -->
+  <div id="presets-modal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>Unified Presets Studio</h2>
+          <p class="modal-sub">Hardware engine parameters (.toml) and chat sampler settings together in one place.</p>
+        </div>
+        <button id="btn-close-presets" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body presets-grid">
+        <div class="presets-sidebar">
+          <div id="modal-presets-list" class="modal-presets-list"></div>
+          <div class="presets-sidebar-actions">
+            <button id="btn-preset-new" class="btn btn-secondary btn-sm">+ New</button>
+            <button id="btn-preset-dup" class="btn btn-secondary btn-sm">Duplicate</button>
+            <button id="btn-preset-del" class="btn btn-danger btn-sm">Delete</button>
+          </div>
+        </div>
+        <div class="presets-form-wrap">
+          <div class="form-section">
+            <h3>Chat &amp; Sampler <span class="badge-instant">Instant Apply</span></h3>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label>Preset Name</label>
+                <input id="p-name" class="text-input" type="text" />
+              </div>
+              <div class="field span-2">
+                <label>Description</label>
+                <input id="p-desc" class="text-input" type="text" />
+              </div>
+              <div class="field span-2">
+                <label>System Prompt</label>
+                <textarea id="p-system" class="text-input" rows="3" placeholder="Optional system instructions..."></textarea>
+              </div>
+              <div class="field">
+                <label>Temperature</label>
+                <input id="p-temp" class="text-input" type="number" step="0.05" min="0" max="2" />
+              </div>
+              <div class="field">
+                <label>Top P</label>
+                <input id="p-topp" class="text-input" type="number" step="0.05" min="0" max="1" />
+              </div>
+              <div class="field">
+                <label>Top K</label>
+                <input id="p-topk" class="text-input" type="number" step="1" min="0" max="200" />
+              </div>
+              <div class="field">
+                <label>Min P</label>
+                <input id="p-minp" class="text-input" type="number" step="0.01" min="0" max="1" title="Filters tokens below (min_p × top token prob). 0.05 recommended, 0 = off" />
+              </div>
+              <div class="field">
+                <label>Max Tokens</label>
+                <input id="p-maxtok" class="text-input" type="number" step="256" min="64" max="1048576" />
+              </div>
+              <div class="field">
+                <label>Repeat Penalty</label>
+                <input id="p-rep" class="text-input" type="number" step="0.05" min="1" max="2" />
+              </div>
+              <div class="field">
+                <label>Presence Penalty</label>
+                <input id="p-pres" class="text-input" type="number" step="0.1" min="0" max="2" title="Qwen recommends 1.2–1.5 against thinking loops" />
+              </div>
+              <div class="field">
+                <label>DRY Multiplier</label>
+                <input id="p-dry" class="text-input" type="number" step="0.1" min="0" max="2" title="Stops paragraph-level loops (0 = off, 0.5–0.8 recommended)" />
+              </div>
+              <div class="field">
+                <label>Thinking Budget (0 = Auto)</label>
+                <input id="p-thinkbudget" class="text-input" type="number" step="256" min="0" max="16384" placeholder="0 = Auto" title="Cap tokens inside &lt;think&gt; before auto-closing (0 = Auto: low 512, medium 1536, high 2560, xhigh 6144)" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-head">
+              <h3>Engine &amp; Hardware <span class="badge-restart">Writes .toml</span></h3>
+              <div class="row-gap-xs">
+                <select id="p-optimize-mode" class="select-input select-xs" title="Optimization goal">
+                  <option value="logic" selected>Logic &amp; Reasoning</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="speed">Max Speed</option>
+                </select>
+                <button id="btn-preset-optimize" class="btn btn-primary btn-xs" type="button" title="Benchmark and tune this model for the selected goal">⚡ Auto-Optimize</button>
+              </div>
+            </div>
+            <div id="optimize-panel" class="optimize-panel hidden">
+              <div class="optimize-head">
+                <span id="optimize-stage" class="optimize-stage">Ready</span>
+                <div class="row-gap-xs">
+                  <span id="optimize-pct" class="pill-subtle tabular">0%</span>
+                  <button id="btn-optimize-cancel" class="btn btn-danger btn-xs" type="button">Cancel</button>
+                </div>
+              </div>
+              <div class="optimize-track"><div id="optimize-fill" class="optimize-fill" style="width:0%"></div></div>
+              <div id="optimize-results" class="optimize-results"></div>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label>GGUF Model <button id="btn-scan-models" class="link-btn">Rescan</button> · <button id="btn-presets-explore" class="link-btn" type="button">Explore Online</button></label>
+                <select id="p-model" class="select-input"></select>
+              </div>
+              <div class="field span-2">
+                <label>Engine Backend <span class="badge-restart">Universal GGUF Routing</span></label>
+                <select id="p-backend" class="select-input">
+                  <option value="auto">Auto-Detect (RustingStrata for Qwen 3.5/4, llama.cpp for all other GGUFs)</option>
+                  <option value="rustingstrata">RustingStrata (Qwen 3.5 / 3.6 / 3.8 / 4 Native)</option>
+                  <option value="llamacpp">llama.cpp (Universal — Llama, Gemma, Qwen 2.5/3, DeepSeek, Mistral, Phi)</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label class="slider-label-row">
+                  <span>Context Window (`ctx`)</span>
+                  <span id="p-ctx-label" class="pill-subtle tabular">64K (65,536 tok)</span>
+                </label>
+                <input id="p-ctx" class="range-slider" type="range" min="4096" max="1048576" step="4096" value="65536" />
+                <div class="ctx-quick-chips">
+                  <button type="button" class="chip-xs" data-ctx-snap="8192">8K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="16384">16K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="32768">32K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="65536">64K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="98304">96K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="131072">128K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="262144">256K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="524288">512K</button>
+                  <button type="button" class="chip-xs" data-ctx-snap="1048576">1M</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>KV Cache (`kv`)</label>
+                <select id="p-kv" class="select-input">
+                  <option value="q8">q8 (Recommended)</option>
+                  <option value="f16">f16</option>
+                  <option value="q4">q4</option>
+                  <option value="q2">q2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Default Thinking (`reasoning_effort`)</label>
+                <select id="p-effort" class="select-input">
+                  <option value="off">off</option>
+                  <option value="low">low</option>
+                  <option value="medium">medium</option>
+                  <option value="high">high</option>
+                  <option value="xhigh">xhigh</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>CPU Threads (`threads`)</label>
+                <input id="p-threads" class="text-input" type="number" min="1" max="64" />
+              </div>
+              <div class="field">
+                <label>MTP Drafts (`mtp`)</label>
+                <input id="p-mtp" class="text-input" type="number" min="0" max="4" />
+              </div>
+              <div class="field">
+                <label>Prefill Chunk (`chunk`)</label>
+                <input id="p-chunk" class="text-input" type="number" step="256" min="256" max="8192" />
+              </div>
+              <div class="field">
+                <label>Short Threshold (`short`)</label>
+                <input id="p-short" class="text-input" type="number" min="1" max="4096" />
+              </div>
+              <div class="field">
+                <label>Cache RAM (MB)</label>
+                <input id="p-cacheram" class="text-input" type="number" step="128" min="0" max="16384" />
+              </div>
+              <div class="field">
+                <label>VRAM Margin (MB)</label>
+                <input id="p-vrammargin" class="text-input" type="number" step="64" min="128" max="4096" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="preset-apply-hint" class="apply-hint">Instant apply</span>
+        <div class="row-gap-sm">
+          <button id="btn-preset-save" class="btn btn-secondary">Save</button>
+          <button id="btn-preset-save-apply" class="btn btn-primary">Save &amp; Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MCP Tools & Auto-Compact Drawer -->
+  <aside id="mcp-drawer" class="logs-drawer hidden">
+    <div class="modal-header">
+      <div>
+        <h2>MCP Tools &amp; Auto-Compact</h2>
+        <p class="modal-sub">Autonomous agent tools and automatic context rollover.</p>
+      </div>
+      <div class="row-gap-sm">
+        <button id="btn-mcp-reload" class="btn btn-secondary btn-xs">Reload MCPs</button>
+        <button id="btn-close-mcp" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="card">
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Enable Agent Tools (MCP)</div>
+            <div class="toggle-sub">Allow the active local model to autonomously read/edit files, run builds, and browse docs.</div>
+          </div>
+          <input id="chk-tools-enabled" type="checkbox" class="toggle-chk" />
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Auto-Approve Tool Calls</div>
+            <div class="toggle-sub">Run tools immediately without pausing for Approve/Deny confirmation.</div>
+          </div>
+          <input id="chk-auto-approve" type="checkbox" class="toggle-chk" />
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Auto-Compact Context Rollover</div>
+            <div class="toggle-sub">Summarize earlier turns + keep recent steps &amp; task goal cleanly rolled over.</div>
+          </div>
+          <input id="chk-auto-compact" type="checkbox" class="toggle-chk" />
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Verify Builds / Tests Before Finishing</div>
+            <div class="toggle-sub">Require agent to run build/test via shell__run_command after code edits.</div>
+          </div>
+          <input id="chk-verify-builds" type="checkbox" class="toggle-chk" />
+        </div>
+        <div class="field" style="margin-top:8px;margin-bottom:0">
+          <label>Auto-Compact Threshold (% of Context)</label>
+          <input id="num-compact-pct" class="text-input input-sm" type="number" min="50" max="95" step="2" />
+        </div>
+        <div class="field" style="margin-top:10px;margin-bottom:0">
+          <label class="slider-label-row">
+            <span>Max Agent Rounds (0 = Unlimited)</span>
+            <span id="max-rounds-badge" class="pill-subtle tabular">50 rounds</span>
+          </label>
+          <div class="row-gap-xs" style="flex-wrap:wrap">
+            <input id="num-max-rounds" class="text-input input-sm" type="number" min="0" max="1000" step="5" style="width:86px" />
+            <button type="button" class="chip-xs" data-max-rounds="25">25</button>
+            <button type="button" class="chip-xs" data-max-rounds="50">50</button>
+            <button type="button" class="chip-xs" data-max-rounds="100">100</button>
+            <button type="button" class="chip-xs" data-max-rounds="0">∞ Unlimited</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;margin-bottom:0">
+          <label class="slider-label-row">
+            <span>Context Window (`ctx`)</span>
+            <span id="drawer-ctx-label" class="pill-subtle tabular">64K</span>
+          </label>
+          <div class="row-gap-xs">
+            <input id="drawer-ctx-slider" class="range-slider" type="range" min="4096" max="1048576" step="4096" value="65536" style="flex:1" />
+            <button id="btn-drawer-apply-ctx" class="btn btn-primary btn-xs" type="button" title="Save new context window and restart engine">Apply</button>
+          </div>
+          <div class="ctx-quick-chips">
+            <button type="button" class="chip-xs" data-drawer-ctx-snap="65536">64K</button>
+            <button type="button" class="chip-xs" data-drawer-ctx-snap="131072">128K</button>
+            <button type="button" class="chip-xs" data-drawer-ctx-snap="262144">256K</button>
+            <button type="button" class="chip-xs" data-drawer-ctx-snap="524288">512K</button>
+            <button type="button" class="chip-xs" data-drawer-ctx-snap="1048576">1M</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="section-label">COMPACTION STATUS (ACTIVE CHAT)</span>
+          <span id="mcp-compact-pct-badge" class="pill-subtle tabular">0% of 72% trigger</span>
+        </div>
+        <div id="mcp-compact-info" class="preset-meta" style="margin-top:0">No rollover summary yet.</div>
+        <pre id="mcp-compact-summary-preview" class="compact-drawer-summary hidden"></pre>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="section-label">FILESYSTEM WORKSPACE ROOTS</span>
+        </div>
+        <div id="mcp-roots-info" class="preset-meta" style="margin-top:0;word-break:break-all"></div>
+        <div class="row-gap-xs" style="margin-top:8px;flex-wrap:wrap">
+          <button id="composer-rules-badge" class="btn btn-secondary btn-xs" type="button" title="Workspace rules loaded from STRATA.md (click to create or open)">STRATA.md</button>
+          <button id="composer-workflows-btn" class="btn btn-secondary btn-xs" type="button" title="Manage reusable /slash workflows">Manage /Slash Workflows</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:4px">
+        <span class="section-label">MCP SERVERS</span>
+      </div>
+      <div id="mcp-servers-list" class="mcp-servers-list"></div>
+
+      <div class="section-head" style="margin-top:10px">
+        <span class="section-label">CODING SKILLS (AUTO-LOADED)</span>
+        <div class="row-gap-xs">
+          <button id="btn-open-skills" class="btn btn-ghost btn-xs" type="button">Open Folder</button>
+          <button id="btn-reload-skills" class="btn btn-secondary btn-xs" type="button">Reload</button>
+        </div>
+      </div>
+      <div class="list-item-sub" style="margin:-6px 0 4px">Checked skills are already active (no Reload needed unless you edit files in the folder). Trigger skills activate automatically when your prompt matches their keywords.</div>
+      <div id="mcp-skills-list" class="mcp-servers-list"></div>
+    </div>
+  </aside>
+
+  <!-- New/Edit Project Modal -->
+  <div id="project-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Project</h2>
+        <button id="btn-close-project" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Project Name</label>
+          <input id="proj-name" class="text-input" type="text" placeholder="e.g. Trading EA or Python Tools" />
+        </div>
+        <div class="field">
+          <label>Folder on PC</label>
+          <div class="row-gap-sm">
+            <input id="proj-folder" class="text-input" type="text" placeholder="Choose a folder..." readonly />
+            <button id="btn-proj-browse" class="btn btn-secondary btn-sm">Browse...</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Project Instructions (prepended to system prompt)</label>
+          <textarea id="proj-instructions" class="text-input" rows="4" placeholder="Optional context or coding rules for every chat in this project..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-proj-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-proj-save" class="btn btn-primary">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Code to Project Modal -->
+  <div id="save-code-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Save to Project Folder</h2>
+        <button id="btn-close-save-code" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Relative Filename (saved inside project folder)</label>
+          <input id="save-code-filename" class="text-input" type="text" placeholder="e.g. src/main.py" />
+        </div>
+        <div id="save-code-target-dir" class="preset-meta"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-code-as" class="btn btn-secondary">Save Elsewhere...</button>
+        <button id="btn-save-code-confirm" class="btn btn-primary">Save to Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Engine Logs Drawer -->
+  <aside id="logs-drawer" class="logs-drawer hidden">
+    <div class="modal-header">
+      <h2>Engine Logs (`rustingstrata.exe`)</h2>
+      <div class="row-gap-sm">
+        <button id="btn-copy-logs" class="btn btn-secondary btn-xs">Copy</button>
+        <button id="btn-close-logs" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <pre id="logs-content" class="logs-content"></pre>
+  </aside>
+
+  <!-- Workflows / Slash Commands Modal -->
+  <div id="workflows-modal" class="modal-backdrop hidden">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h2>Reusable Workflows &amp; Slash Commands</h2>
+          <p class="modal-sub">Type <code>/command</code> in chat to expand saved instructions.</p>
+        </div>
+        <button id="btn-close-workflows" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="workflows-list" class="workflows-list"></div>
+        <div class="card" style="margin-top:12px">
+          <div class="section-head"><span class="section-label">ADD WORKFLOW</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Slash Command (no spaces)</label>
+              <input id="wf-slash" class="text-input input-sm" type="text" placeholder="e.g. audit or deploy" />
+            </div>
+            <div class="field">
+              <label>Scope</label>
+              <select id="wf-scope" class="select-input input-sm">
+                <option value="global">Global (All Chats)</option>
+                <option value="project">Active Project Only</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label>Title</label>
+              <input id="wf-title" class="text-input input-sm" type="text" placeholder="e.g. Security &amp; Perf Audit" />
+            </div>
+            <div class="field span-2" style="margin-bottom:0">
+              <label>Prompt Template</label>
+              <textarea id="wf-prompt" class="text-input" rows="3" placeholder="Detailed instructions expanded when you type /command..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:10px;display:flex;justify-content:flex-end">
+            <button id="btn-wf-add" class="btn btn-primary btn-sm" type="button">+ Add Slash Workflow</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LM Studio-style Discover Models Modal -->
+  <div id="explore-models-modal" class="modal-backdrop hidden">
+    <div class="modal modal-xl lm-modal">
+      <div class="modal-header lm-modal-header">
+        <div class="lm-header-left">
+          <div class="lm-header-title-row">
+            <h2>Discover Models</h2>
+            <span id="explore-hw-pill" class="pill-subtle lm-hw-pill tabular">Detecting hardware...</span>
+          </div>
+          <p class="modal-sub">Search Hugging Face GGUF repositories with live GPU/RAM compatibility checks and 1-click download.</p>
+        </div>
+        <div class="row-gap-sm">
+          <div class="explore-engine-status">
+            <span id="llama-status-pill" class="pill-subtle">llama.cpp: checking...</span>
+            <button id="btn-install-llamacpp" class="btn btn-primary btn-xs hidden" type="button">Install llama.cpp</button>
+          </div>
+          <button id="btn-close-explore" class="icon-btn" title="Close (Esc)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body lm-body">
+        <!-- Spotlight Search & Filter Rail -->
+        <div class="lm-search-bar-wrap">
+          <div class="lm-search-box">
+            <svg class="lm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="explore-search-input" class="lm-search-input" type="text" placeholder="Search Hugging Face GGUF models... (e.g. Qwen3-8B, Gemma-3, DeepSeek-R1, Devstral, Phi-4)" autocomplete="off" />
+            <button id="btn-explore-clear" class="icon-btn-sm hidden" type="button" title="Clear search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <select id="explore-sort" class="lm-sort-select" title="Sort Hugging Face results">
+              <option value="downloads">Most Downloads</option>
+              <option value="best_pc">Best for My PC</option>
+              <option value="fastest">Fastest (tok/s)</option>
+              <option value="likes">Most Liked</option>
+              <option value="recent">Recently Updated</option>
+            </select>
+            <button id="btn-explore-search" class="btn btn-primary btn-sm" type="button">Search</button>
+          </div>
+
+          <div id="explore-categories" class="explore-chips">
+            <button type="button" class="chip-xs active" data-explore-cat="popular">Popular</button>
+            <button type="button" class="chip-xs" data-explore-cat="recommended">★ Recommended for PC</button>
+            <button type="button" class="chip-xs" data-explore-cat="abliterated">Abliterated</button>
+            <button type="button" class="chip-xs" data-explore-cat="native">Qwen 3.5 / 4 Native</button>
+            <button type="button" class="chip-xs" data-explore-cat="coding">Coding</button>
+            <button type="button" class="chip-xs" data-explore-cat="reasoning">Reasoning</button>
+            <button type="button" class="chip-xs" data-explore-cat="vision">Vision (VL)</button>
+            <button type="button" class="chip-xs" data-explore-cat="small">4B–9B Full GPU</button>
+            <button type="button" class="chip-xs" data-explore-cat="medium">12B–14B Hybrid</button>
+            <button type="button" class="chip-xs" data-explore-cat="moe">Sparse MoE</button>
+            <button type="button" id="btn-explore-fits-only" class="chip-xs chip-toggle" title="Hide models too large for your GPU + RAM">✓ Fits My PC Only</button>
+          </div>
+        </div>
+
+        <!-- Recommendation Notification & Optional llama.cpp Install Progress -->
+        <div id="explore-rec-banner" class="explore-rec-banner lm-rec-compact">
+          <span class="lm-rec-dot"></span>
+          <div class="explore-rec-left">
+            <div class="explore-rec-title" id="explore-rec-title">Inspecting your GPU &amp; RAM...</div>
+            <div class="explore-rec-text" id="explore-rec-body">Calculating optimal GGUF sizes and engine compatibility...</div>
+          </div>
+        </div>
+        <div id="llama-install-bar" class="explore-install-bar hidden">
+          <div class="explore-dl-row">
+            <span id="llama-install-stage">Installing universal llama.cpp engine...</span>
+            <span id="llama-install-pct" class="pill-subtle tabular">0%</span>
+          </div>
+          <div class="optimize-track"><div id="llama-install-fill" class="optimize-fill" style="width:0%"></div></div>
+        </div>
+
+        <!-- LM Studio 2-Pane Split -->
+        <div class="lm-split">
+          <div id="explore-models-list" class="lm-list-pane">
+            <div class="list-item-sub">Loading recommended models...</div>
+          </div>
+          <div id="explore-quants-panel" class="lm-detail-pane">
+            <div class="explore-quants-empty">Select a model on the left to inspect GGUF quantizations, VRAM fit &amp; download.</div>
+          </div>
+        </div>
+
+        <!-- Docked Downloads Tray -->
+        <div id="explore-downloads-bar" class="explore-downloads-bar hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Tabbed Settings & Model Manager Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card settings-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Studio Settings</h2>
+          <p class="modal-sub">Manage interface behavior, local GGUF models (load, eject, delete), and sampling defaults.</p>
+        </div>
+        <button id="btn-close-settings" class="icon-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="settings-layout">
+        <nav class="settings-nav" role="tablist">
+          <button type="button" class="settings-nav-btn active" data-settings-tab="general">General</button>
+          <button type="button" class="settings-nav-btn" data-settings-tab="models">Models</button>
+          <button type="button" class="settings-nav-btn" data-settings-tab="sampling">Sampling</button>
+          <button type="button" class="settings-nav-btn" data-settings-tab="tools">Tools &amp; Skills</button>
+        </nav>
+        <div class="settings-body">
+          <!-- General Tab -->
+          <section id="settings-pane-general" class="settings-pane">
+            <div class="card settings-card">
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Waiting &amp; Thinking Indicator</div>
+                  <div class="toggle-sub">Show animated Strata wave or elapsed seconds while prefilling, thinking, and loading models.</div>
+                </div>
+                <div class="segmented-inline" role="group">
+                  <button id="s-progress-percent" type="button" class="seg-inline-btn active">Animation</button>
+                  <button id="s-progress-time" type="button" class="seg-inline-btn">Elapsed Time</button>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Default Thinking Loops View</div>
+                  <div class="toggle-sub">Choose whether tool &amp; thinking loops start expanded (Open) or collapsed (Tidy).</div>
+                </div>
+                <div class="segmented-inline" role="group">
+                  <button id="s-loops-open" type="button" class="seg-inline-btn active">Open</button>
+                  <button id="s-loops-tidy" type="button" class="seg-inline-btn">Tidy</button>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Auto-Optimize Preserves Samplers</div>
+                  <div class="toggle-sub">Keep your tuned Temperature, Min P, and Repeat Penalty when benchmarking hardware settings.</div>
+                </div>
+                <input id="s-chk-keep-samplers" type="checkbox" class="toggle-chk" />
+              </div>
+            </div>
+
+            <div class="card settings-card">
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Enable Agent Tools (MCP)</div>
+                  <div class="toggle-sub">Allow the local model to read/edit files, run builds, and inspect web pages.</div>
+                </div>
+                <input id="s-chk-tools-enabled" type="checkbox" class="toggle-chk" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Auto-Approve Tool Calls</div>
+                  <div class="toggle-sub">Run tools immediately without pausing for Approve/Deny confirmation.</div>
+                </div>
+                <input id="s-chk-auto-approve" type="checkbox" class="toggle-chk" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Auto-Compact Context Rollover</div>
+                  <div class="toggle-sub">Automatically summarize earlier turns when context fills past threshold.</div>
+                </div>
+                <input id="s-chk-auto-compact" type="checkbox" class="toggle-chk" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Verify Builds Before Finishing</div>
+                  <div class="toggle-sub">Require build/test confirmation via shell before completing coding tasks.</div>
+                </div>
+                <input id="s-chk-verify-builds" type="checkbox" class="toggle-chk" />
+              </div>
+              <div class="form-grid" style="margin-top:8px">
+                <div class="field">
+                  <label>Auto-Compact Trigger (%)</label>
+                  <input id="s-num-compact-pct" class="text-input input-sm" type="number" min="50" max="95" step="2" />
+                </div>
+                <div class="field">
+                  <label class="slider-label-row">
+                    <span>Max Agent Rounds</span>
+                    <span id="s-max-rounds-badge" class="pill-subtle tabular">50 rounds</span>
+                  </label>
+                  <div class="row-gap-xs" style="flex-wrap:wrap">
+                    <input id="s-num-max-rounds" class="text-input input-sm" type="number" min="0" max="1000" step="5" style="width:76px" />
+                    <button type="button" class="chip-xs" data-s-max-rounds="25">25</button>
+                    <button type="button" class="chip-xs" data-s-max-rounds="50">50</button>
+                    <button type="button" class="chip-xs" data-s-max-rounds="100">100</button>
+                    <button type="button" class="chip-xs" data-s-max-rounds="0">∞</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Models Tab -->
+          <section id="settings-pane-models" class="settings-pane hidden">
+            <div class="card settings-card">
+              <div class="settings-models-toolbar">
+                <div style="min-width:0;flex:1">
+                  <div class="section-label">LOCAL MODELS DIRECTORY</div>
+                  <div id="settings-models-dir" class="mono-path-text">—</div>
+                </div>
+                <div class="row-gap-xs">
+                  <button id="btn-settings-open-models-dir" class="btn btn-secondary btn-xs" type="button">Open Folder</button>
+                  <button id="btn-settings-rescan-models" class="btn btn-secondary btn-xs" type="button">Rescan</button>
+                  <button id="btn-settings-explore-models" class="btn btn-primary btn-xs" type="button">Explore Hub</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card settings-card settings-active-engine-card">
+              <div class="row-between">
+                <div style="min-width:0;flex:1">
+                  <div class="section-label">CURRENTLY LOADED ENGINE</div>
+                  <div id="settings-active-model-name" class="settings-active-model-title">No model loaded</div>
+                  <div id="settings-active-model-meta" class="list-item-sub">Stopped</div>
+                </div>
+                <button id="btn-settings-eject-model" class="btn btn-secondary btn-sm" type="button" title="Unload model from VRAM and System RAM">Eject Model</button>
+              </div>
+            </div>
+
+            <div id="settings-models-list" class="settings-models-list"></div>
+          </section>
+
+          <!-- Sampling Tab -->
+          <section id="settings-pane-sampling" class="settings-pane hidden">
+            <div class="card settings-card">
+              <div class="row-between" style="margin-bottom:8px">
+                <div>
+                  <div class="toggle-title">Active Preset: <span id="s-sampling-preset-name">—</span></div>
+                  <div class="toggle-sub">For Qwen3.5 / Qwen4 thinking models, keep Temperature at 0.6–0.7 and Min P around 0.05 to avoid rigid loops.</div>
+                </div>
+                <button id="btn-settings-open-presets" class="btn btn-secondary btn-xs" type="button">Hardware &amp; Presets</button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Temperature</label>
+                  <input id="s-temp" class="text-input" type="number" step="0.05" min="0" max="2" />
+                </div>
+                <div class="field">
+                  <label>Top P</label>
+                  <input id="s-topp" class="text-input" type="number" step="0.05" min="0" max="1" />
+                </div>
+                <div class="field">
+                  <label>Top K</label>
+                  <input id="s-topk" class="text-input" type="number" step="1" min="0" max="200" />
+                </div>
+                <div class="field">
+                  <label>Min P</label>
+                  <input id="s-minp" class="text-input" type="number" step="0.01" min="0" max="1" />
+                </div>
+                <div class="field">
+                  <label>Repeat Penalty</label>
+                  <input id="s-rep" class="text-input" type="number" step="0.05" min="1" max="2" />
+                </div>
+                <div class="field">
+                  <label>Presence Penalty</label>
+                  <input id="s-pres" class="text-input" type="number" step="0.1" min="0" max="2" />
+                </div>
+                <div class="field">
+                  <label>DRY Multiplier</label>
+                  <input id="s-dry" class="text-input" type="number" step="0.1" min="0" max="2" />
+                </div>
+                <div class="field">
+                  <label>Max Tokens</label>
+                  <input id="s-maxtok" class="text-input" type="number" step="256" min="64" max="1048576" />
+                </div>
+                <div class="field span-2">
+                  <label>Thinking Budget (0 = Auto)</label>
+                  <input id="s-thinkbudget" class="text-input" type="number" step="256" min="0" max="16384" />
+                </div>
+              </div>
+              <div class="row-between" style="margin-top:10px">
+                <span class="list-item-sub">Applies immediately without restarting the model engine.</span>
+                <button id="btn-settings-apply-sampling" class="btn btn-primary btn-sm" type="button">Save &amp; Apply Instantly</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tools & Skills Tab -->
+          <section id="settings-pane-tools" class="settings-pane hidden">
+            <div class="card settings-card">
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">MCP Servers, Coding Skills &amp; STRATA.md</div>
+                  <div class="toggle-sub">Toggle built-in tools, skills, auto-compact thresholds, and project instruction files.</div>
+                </div>
+                <button id="btn-settings-open-mcp" class="btn btn-primary btn-xs" type="button">Open Tools Drawer</button>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">/Slash Workflows</div>
+                  <div class="toggle-sub">Create reusable prompt commands typed via `/` in the chat box.</div>
+                </div>
+                <button id="btn-settings-open-workflows" class="btn btn-secondary btn-xs" type="button">Manage Workflows</button>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Engine Logs</div>
+                  <div class="toggle-sub">Inspect raw inference backend startup flags and timing logs.</div>
+                </div>
+                <button id="btn-settings-open-logs" class="btn btn-secondary btn-xs" type="button">View Logs</button>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Clean Headless Test Browsers</div>
+                  <div class="toggle-sub">Terminate any leftover temporary headless Edge test instances to reclaim System RAM.</div>
+                </div>
+                <button id="btn-settings-clean-browsers" class="btn btn-secondary btn-xs" type="button">Clean Now</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="apply-hint">Settings save automatically</span>
+        <button id="btn-settings-done" class="btn btn-primary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

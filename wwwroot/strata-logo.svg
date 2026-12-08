@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171e34" />
+      <stop offset="55%" stop-color="#0d111d" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="topPlane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="50%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="midPlane" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="botPlane" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#5b21b6" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2" />
+  <!-- Bottom stratum -->
+  <path d="M14 40.5 L32 49.5 L50 40.5 L50 45 L32 54 L14 45 Z" fill="url(#botPlane)" opacity="0.95" />
+  <path d="M14 40.5 L32 32 L50 40.5 L32 49.5 Z" fill="#1e3a8a" opacity="0.78" />
+  <!-- Middle stratum -->
+  <path d="M14 31.5 L32 40.5 L50 31.5 L50 36 L32 45 L14 36 Z" fill="url(#midPlane)" />
+  <path d="M14 31.5 L32 23 L50 31.5 L32 40.5 Z" fill="#4f46e5" opacity="0.72" />
+  <!-- Top luminous stratum -->
+  <path d="M32 12 L50 21.5 L32 31 L14 21.5 Z" fill="url(#topPlane)" />
+  <path d="M32 15.2 L44.2 21.5 L32 27.8 L19.8 21.5 Z" fill="#ffffff" opacity="0.16" />
+  <!-- Spark node accent -->
+  <circle cx="49" cy="14" r="2.6" fill="#67e8f9" />
+  <circle cx="49" cy="14" r="5" fill="#67e8f9" opacity="0.22" />
+</svg>
